@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: projecto:latest
+    container_name: projecto
+    ports:
+      - "8888:80"
+    environment:
+      APP_NAME: Projecto
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: http://localhost:8888
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/storage/database.sqlite
+      DB_BUSY_TIMEOUT: "5000"
+      DB_JOURNAL_MODE: WAL
+      DB_SYNCHRONOUS: NORMAL
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      PROJECTO_DUMMY_USERS: "true"
+    volumes:
+      - projecto-storage:/var/www/html/storage
+    restart: unless-stopped
+
+volumes:
+  projecto-storage:

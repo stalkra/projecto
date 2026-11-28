@@ -1,0 +1,20 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+node_modules
+vendor
+public/build
+
+storage
+database/*.sqlite
+bootstrap/cache/*.php
+
+tests
+.DS_Store
+*.log
+
+# The MCP server is built and deployed independently.
+mcp-server
